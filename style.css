@@ -1,0 +1,112 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #171b27;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+#game-container {
+    position: relative;
+    width: min(100vw, 800px);
+    aspect-ratio: 4 / 3;
+    background: #263b2d;
+}
+
+#game {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 2px solid white;
+    touch-action: none;
+}
+
+#mobile-controls {
+    display: none;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+#joystick {
+    position: absolute;
+    width: 115px;
+    height: 115px;
+    left: 20px;
+    bottom: 20px;
+    border-radius: 50%;
+    background: #ffffff55;
+    border: 3px solid #ffffffaa;
+    pointer-events: auto;
+    touch-action: none;
+}
+
+#stick {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    left: 30px;
+    top: 30px;
+    border-radius: 50%;
+    background: #eeeeee;
+    border: 2px solid #555;
+}
+
+#attack-button {
+    position: absolute;
+    right: 25px;
+    bottom: 35px;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 3px solid white;
+    background: #d94141;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    pointer-events: auto;
+    touch-action: none;
+}
+
+#attack-button:active {
+    background: #9e2020;
+    transform: scale(0.95);
+}
+
+@media (pointer: coarse) {
+    #mobile-controls {
+        display: block;
+    }
+}
+
+@media (max-width: 600px) {
+    #game-container {
+        width: 100vw;
+    }
+
+    #joystick {
+        width: 95px;
+        height: 95px;
+    }
+
+    #stick {
+        width: 40px;
+        height: 40px;
+        left: 25px;
+        top: 25px;
+    }
+
+    #attack-button {
+        width: 75px;
+        height: 75px;
+        font-size: 13px;
+    }
+}
