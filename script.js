@@ -302,6 +302,17 @@ function drawHUD() {
     ctx.fillText("Час: " + Math.floor(timer) + "с", 780, 34);
 }
 
+function drawPlayButton(x, y) {
+    ctx.fillStyle = "#e8bd32";
+    ctx.fillRect(x, y, 230, 55);
+
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(x, y, 230, 55);
+
+    drawText("ГРАТИ", x + 115, y + 36, 25, "#183d25");
+}
+
 function drawMenu() {
     drawBackground();
 
@@ -315,9 +326,10 @@ function drawMenu() {
     drawText("Персонаж: " + character, 400, 275, 23);
     drawText("Скін: " + skin, 400, 325, 23);
 
-    drawText("Натисни ENTER — почати", 400, 400, 25, "#ffe66d");
-    drawText("1 — Легка | 2 — Середня | 3 — Важка", 400, 445, 18);
-    drawText("C — Персонаж | S — Скін", 400, 475, 18);
+    drawPlayButton(285, 370);
+
+    drawText("1 — Легка | 2 — Середня | 3 — Важка", 400, 455, 18);
+    drawText("C — Персонаж | S — Скін", 400, 485, 18);
     drawText("Рекорд: " + record, 400, 520, 20);
 }
 
@@ -355,7 +367,8 @@ function drawEnd() {
 
     drawText("Монети: " + score, 400, 300, 28);
     drawText("Рекорд: " + record, 400, 345, 23);
-    drawText("ENTER — грати знову", 400, 405, 22);
+
+    drawPlayButton(285, 375);
 }
 
 function collidesWithRock(x, y, radius) {
@@ -559,22 +572,7 @@ function loop(timestamp) {
     requestAnimationFrame(loop);
 }
 
-// ИСПРАВЛЕННОЕ УПРАВЛЕНИЕ КЛАВИАТУРОЙ
-const keyMap = {
-    ArrowUp: "up",
-    ArrowDown: "down",
-    ArrowLeft: "left",
-    ArrowRight: "right",
-    w: "up",
-    W: "up",
-    a: "left",
-    A: "left",
-    s: "down",
-    S: "down",
-    d: "right",
-    D: "right"
-};
-
+// Управление клавиатурой
 document.addEventListener("keydown", (event) => {
     keys[event.key] = true;
     keys[event.key.toLowerCase()] = true;
@@ -620,6 +618,27 @@ document.addEventListener("keydown", (event) => {
 document.addEventListener("keyup", (event) => {
     keys[event.key] = false;
     keys[event.key.toLowerCase()] = false;
+});
+
+// Нажатие на кнопку на экране — мышкой или пальцем
+canvas.addEventListener("pointerdown", (event) => {
+    const rect = canvas.getBoundingClientRect();
+
+    const x = (event.clientX - rect.left) * W / rect.width;
+    const y = (event.clientY - rect.top) * H / rect.height;
+
+    const buttonX = 285;
+    const buttonY = state === "menu" ? 370 : 375;
+
+    if (
+        (state === "menu" || state === "won" || state === "lost") &&
+        x >= buttonX &&
+        x <= buttonX + 230 &&
+        y >= buttonY &&
+        y <= buttonY + 55
+    ) {
+        startGame();
+    }
 });
 
 // Мобильное управление
